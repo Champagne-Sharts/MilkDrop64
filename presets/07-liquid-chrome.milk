@@ -1,0 +1,17 @@
+[preset00]
+fDecay=0.985
+fGammaAdj=2.0
+nWaveMode=0
+fWaveAlpha=0.6
+fWaveScale=1.0
+fWarpAnimSpeed=1.4
+fWarpScale=1.8
+zoom=1.005
+warp=3.5
+wave_r=0.9
+wave_g=0.95
+wave_b=1.0
+per_frame_1=warp = 2.5 + 1.5*mid_att;
+per_frame_2=wave_a = 0.3 + 0.4*bass;
+per_frame_3=wave_mystery = 0.3*sin(time*0.4);
+per_frame_4=zoom = 1.0 + 0.012*bass_att;

@@ -1,0 +1,20 @@
+[preset00]
+fDecay=0.8
+fGammaAdj=1.6
+nWaveMode=0
+fWaveAlpha=0.0
+zoom=1.0
+warp=0.0
+per_frame_1=q1 = time*0.15; q2 = -time*0.11 + 0.2*bass_att;
+wavecode_0_enabled=1
+wavecode_0_samples=480
+wavecode_0_a=0.8
+wave_0_per_point1=k = int(sample*479); l = int(k/24); s = (k%24)/23; u = (l/19 - 0.5)*1.2; v = (s - 0.5)*1.2*(1 - 2*(l%2));
+wave_0_per_point2=x = 0.5 + (u*cos(q1) - v*sin(q1))*0.75; y = 0.5 + u*sin(q1) + v*cos(q1);
+wave_0_per_point3=r = 0.3; g = 0.8; b = 1;
+wavecode_1_enabled=1
+wavecode_1_samples=480
+wavecode_1_a=0.8
+wave_1_per_point1=k = int(sample*479); l = int(k/24); s = (k%24)/23; u = (l/19 - 0.5)*1.2; v = (s - 0.5)*1.2*(1 - 2*(l%2));
+wave_1_per_point2=x = 0.5 + (u*cos(q2) - v*sin(q2))*0.75; y = 0.5 + u*sin(q2) + v*cos(q2);
+wave_1_per_point3=r = 1; g = 0.4; b = 0.7;

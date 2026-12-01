@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MilkDrop64 IPL3 transplant</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#10131c;color:#e6e8ef;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.5}
+h1{font-size:22px;color:#ffd040} .box{border:2px dashed #3a4466;border-radius:10px;padding:18px;margin:14px 0}
+input{margin-top:6px} button{background:#ffd040;border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.4;cursor:default} #log{white-space:pre-wrap;font-family:monospace;font-size:13px;background:#0a0c12;padding:12px;border-radius:8px;min-height:60px}
+</style></head><body>
+<h1>MilkDrop64 &mdash; real-hardware boot code transplant</h1>
+<p>A real N64 only runs boot code (IPL3) that matches its cartridge's CIC chip. This page copies the boot code from a ROM
+you already own and that boots on your console (a libdragon game such as DamN64 or Cathode Quest, or a CIC-6102 homebrew demo)
+into MilkDrop64. Everything happens locally in your browser; nothing is uploaded.</p>
+<div class="box">1. MilkDrop64 base ROM (.z64): <br><input type="file" id="base"></div>
+<div class="box">2. Donor ROM (.z64 / .v64 / .n64): <br><input type="file" id="donor"></div>
+<button id="go" disabled>Patch &amp; download</button>
+<p id="log"></p>
+<script>
+const $=id=>document.getElementById(id); let B=null,D=null;
+function log(s){$('log').textContent=s}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}
+ return(u,a,b)=>{let c=0xFFFFFFFF;for(let i=a;i<b;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function normalize(d){const m=[d[0],d[1],d[2],d[3]].join(',');
+ if(m=='128,55,18,64')return d.slice();
+ const o=new Uint8Array(d.length);
+ if(m=='55,128,64,18'){for(let i=0;i+1<d.length;i+=2){o[i]=d[i+1];o[i+1]=d[i]}return o}
+ if(m=='64,18,55,128'){for(let i=0;i+3<d.length;i+=4){o[i]=d[i+3];o[i+1]=d[i+2];o[i+2]=d[i+1];o[i+3]=d[i]}return o}
+ throw 'Donor is not an N64 ROM (unknown byte order).'}
+function find(u,pat,a,b){outer:for(let i=a;i<Math.min(b,u.length-pat.length);i++){for(let k=0;k<pat.length;k++)if(u[i+k]!=pat[k])continue outer;return i}return -1}
+function rd(u,i){return((u[i]<<24)|(u[i+1]<<16)|(u[i+2]<<8)|u[i+3])>>>0}
+function cic6102(r){let t1=0xF8CA4DDC,t2=t1,t3=t1,t4=t1,t5=t1,t6=t1;
+ for(let i=0x1000;i<0x101000;i+=4){const d=rd(r,i);if(((t6+d)>>>0)<t6)t4=(t4+1)>>>0;t6=(t6+d)>>>0;t3=(t3^d)>>>0;
+  const sh=d&31;const rr=sh?(((d<<sh)|(d>>>(32-sh)))>>>0):d;t5=(t5+rr)>>>0;
+  t2=(t2>d)?((t2^rr)>>>0):((t2^t6^d)>>>0);t1=(t1+((t5^d)>>>0))>>>0}
+ return[(t6^t4^t3)>>>0,(t5^t2^t1)>>>0]}
+function patch(base,donor){
+ const b=base.slice();if(rd(b,0)!=0x80371240)throw 'The base ROM must be MilkDrop64.z64 from the build.';
+ const d=normalize(donor);const ELF=[0x7f,0x45,0x4c,0x46];const ourElf=find(b,ELF,0x1000,b.length);
+ let kind,end;const toc=find(d,[0x54,0x4f,0x43,0x30],0x1000,0x4000);
+ if(toc>0){kind='libdragon';end=toc}
+ else if(CRC(d,0x40,0x1000)==0x90BB6CB5){kind='6102';end=0x1000}
+ else{const de=find(d,ELF,0x1000,0x8000);if(de>0&&de%256==0){kind='libdragon (no TOC)';end=de}
+  else throw 'Unknown donor boot code (CRC32 '+CRC(d,0x40,0x1000).toString(16)+'). Use a libdragon game or a CIC-6102 homebrew ROM.'}
+ if(ourElf<0||end>ourElf)throw 'Donor boot code would overwrite the program.';
+ b.set(d.subarray(0x40,end),0x40);
+ const[c1,c2]=cic6102(b);[c1,c2].forEach((c,k)=>{for(let j=0;j<4;j++)b[0x10+k*4+j]=(c>>>(24-8*j))&255});
+ return{rom:b,kind,end}}
+if(typeof module!=='undefined')module.exports={patch};
+function ready(){$('go').disabled=!(B&&D)}
+function load(id,cb){$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{cb(new Uint8Array(r.result));ready()};r.readAsArrayBuffer(f)}}
+if(typeof document!=='undefined'&&$('base')){load('base',u=>B=u);load('donor',u=>D=u);
+ $('go').onclick=()=>{try{const r=patch(B,D);const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([r.rom],{type:'application/octet-stream'}));a.download='MilkDrop64_hw.z64';a.click();
+  log('Patched with '+r.kind+' boot code (0x40..0x'+r.end.toString(16)+').\nCopy MilkDrop64_hw.z64 to your flash cart; pick CIC 6102 if it asks.'+(r.kind=='6102'?'\nThis boot code is Nintendo\'s: keep the patched ROM to yourself.':''))}
+  catch(e){log('Error: '+e)}}}
+</script></body></html>

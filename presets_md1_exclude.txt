@@ -1,0 +1,43 @@
+# MilkDrop 1.04b presets left out of the ROM (see presets_md1_doubles.txt for ones MilkDrop 2 already has)
+# mostly black or empty on our hardware
+Bmelgren - Take This Highway
+Che - Geology
+DaNOnE - Highway to Heaven (rotating)
+EvilJim - Ice Drops
+Geiss - Waterfall
+Idiot & Che - Various Abstract Effects
+Idiot - 9-7-02 (Remix) (sustain fixed)
+Krash & Idiot - Memories Of The Castle
+Krash - Digital Flame
+Krash - Vinyl Disk
+Krash - cardiac rhythm
+Mstress - Super nova self control
+Rovastar & Geiss - Dynamic Swirls 3 (Broken Destiny Mix)
+Rovastar & Rocke - Answer.42 (Trippy S. Mix)
+Rovastar - Hyperspace
+Rovastar - paranormal diffusion analyser
+Rovastar - twisted bytes
+Telek - Flicker (@xis)
+Unchained & Che - Oddnezz 3
+Unchained & Che - Oddnezz 4 (Done it again)
+Unchained - Invariant Under Rigorous Motions
+Vovan - Bass With Flover
+Zylot & Aderrasi - Oceanic Bassograph (New Jersey Shore Mix)
+Zylot & Mstress - Toxic Storm On Acid Sea (The End Of The World reMix)
+Zylot - Present for Saddam
+che - burning hus (oil mix)
+# mostly white
+Geiss - Bass Kaleidosphere
+Rovastar & Geiss - Dynamic Swirls 3 (Smoke Mix)
+Rovastar & Geiss - Dynamic Swirls 3 (Smoking Delusion Mix)
+Rovastar - Attacking Freedom
+Rovastar - Hyperspace (Frozen Rapture Mix)
+Rovastar - Lost Souls of the Bermuda Triangle (Darkest Souls Mix)
+# flat colour fields
+Geiss & TobiasWolfBoi - Cataract Slipstream
+Telek - Slow Shift Matrix (Ethereal Drift)
+Telek - Slow Shift Matrix (bb4.5)
+Telek - Slow Shift Matrix
+# removed by request (Nov 23)
+Rovastar - Braindance 1
+Unchained - Bad Karma Oddnezz Style

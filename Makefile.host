@@ -1,0 +1,3 @@
+SRC=src/mathf.c src/libc.c src/rdp.c src/vm.c src/engine.c src/audio.c src/vru.c src/hud.c src/app.c host/host.c host/fakevru.c tools/rdp_ref.c tools/rsp.c src/rsp_selftest.c src/cpubench.c
+build/host: $(SRC) src/*.h
+	gcc -O2 -g -Wall -Wno-unused-function -o $@ $(SRC) -lm

@@ -1,0 +1,29 @@
+[preset00]
+fDecay=1.001
+fGammaAdj=1.0
+nWaveMode=0
+fWaveAlpha=0.0
+zoom=1.0
+rot=0
+warp=0
+per_frame_init_1=n = 0;
+per_frame_1=n = n + 1; q1 = below(n, 4);
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_num_inst=12
+shapecode_0_a=0
+shapecode_0_a2=0
+shapecode_0_border_a=1
+shapecode_0_thickOutline=0
+shape_0_per_frame1=rad = 0.04 + instance*0.045; ang = 0;
+shape_0_per_frame2=border_r = 1 - instance/12; border_g = 0.5 + 0.5*sin(instance); border_b = instance/12;
+shape_0_per_frame3=border_a = q1;
+shapecode_1_enabled=1
+shapecode_1_sides=3
+shapecode_1_num_inst=12
+shapecode_1_a=1
+shapecode_1_a2=0.2
+shapecode_1_border_a=0
+shape_1_per_frame1=x = 0.08 + instance*0.077; y = 0.15 + 0.7*(instance % 2); rad = 0.03;
+shape_1_per_frame2=r = 1; g = instance/12; b = 0.3; r2 = 0; g2 = 0.3; b2 = 1;
+shape_1_per_frame3=a = q1; a2 = q1;

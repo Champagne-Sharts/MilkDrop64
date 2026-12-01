@@ -1,0 +1,9 @@
+[preset00]
+fDecay=1.0
+fGammaAdj=1.0
+nWaveMode=6
+fWaveAlpha=1.0
+zoom=1.0
+rot=0
+warp=0
+per_frame_1=wave_a = below(frame, 3);

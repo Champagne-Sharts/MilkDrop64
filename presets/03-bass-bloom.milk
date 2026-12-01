@@ -1,0 +1,35 @@
+[preset00]
+fDecay=0.93
+fGammaAdj=1.5
+nWaveMode=2
+fWaveAlpha=0.5
+fWaveScale=0.8
+bWaveDots=1
+zoom=0.97
+rot=0
+warp=0.5
+wave_r=1
+wave_g=0.8
+wave_b=0.4
+per_frame_1=zoom = 0.96 + 0.02*sin(time*0.5);
+per_frame_2=rot = 0.03*sin(time*0.17);
+shapecode_0_enabled=1
+shapecode_0_sides=40
+shapecode_0_additive=1
+shapecode_0_x=0.5
+shapecode_0_y=0.5
+shapecode_0_rad=0.15
+shapecode_0_r=1
+shapecode_0_g=0.4
+shapecode_0_b=0.6
+shapecode_0_a=0.6
+shapecode_0_r2=0.2
+shapecode_0_g2=0.1
+shapecode_0_b2=1
+shapecode_0_a2=0
+shapecode_0_border_a=0.4
+shape_0_per_frame1=rad = 0.06 + 0.09*bass;
+shape_0_per_frame2=r = 0.6 + 0.4*sin(time*1.3);
+shape_0_per_frame3=b = 0.6 + 0.4*sin(time*0.7 + 1);
+shape_0_per_frame4=ang = time*0.3;
+shape_0_per_frame5=border_r = treb*0.5; border_g = 0.6; border_b = 1;

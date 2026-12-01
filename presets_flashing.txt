@@ -1,0 +1,16 @@
+# visualizations flagged for fast flashing; the FLASHING option (SKIP) leaves them out of the rotation
+# found by rendering every visualization for 12 s (MEDIUM, 30 fps, with sound) and counting, in the whole
+# screen and in each quarter-screen window, luminance swings of 10% or more and colour swings of a
+# quarter of full range; flagged when the worst second has more than 3 flashes (the WCAG limit)
+Geiss - Aieeeeee!!!
+Idiot - What Shall Come
+Mstress - Acoustic Nerve Impulses
+Rovastar - Dark Ritual (Star Of Destiny Denied Mix)
+Rovastar - Fractopia (Upspoken Mix)
+Rovastar - Paradigm Sphere
+Rovastar - Starquake (Sunquake Mix)
+Rozzor & Esotic - Pixie Party Light (With Liquid Refreshment Mix)
+Stahlregen + Flexi - dots (layered)
+Zylot & Idiot24-7- ATan2 Demo (Spiraling Mad Mix)
+Zylot - Block Of Sound (Abstract Architecture Mix)
+Zylot - Rainbow Planet Under Attack

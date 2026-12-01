@@ -1,0 +1,67 @@
+# MilkDrop 1.04b presets left out because MilkDrop 2 already has them
+# (same name, or the same equations under another name)
+Bmelgren & Krash - Rainbow Orb Peacock (Lonely Signal Gone Mad Mix)  ==  Bmelgren & Krash - Rainbow Orb Peacock (Lonely Signal Gone Mad Mix)
+Bmelgren - Pentultimate Nerual Slipstream (Tweak 2)  ==  Bmelgren - Pentultimate Nerual Slipstream (Tweak 2)
+Che - Escape  ==  Che - Escape
+EMPR - Random - They're so cute, Dad can I keep one!  ==  EMPR - Random - They're so cute, Dad can I keep one!
+Fvese - The Tunnel (Final Stage Mix)  ==  Fvese - The Tunnel (Final Stage Mix)
+Geiss - Cosmic Dust 2  ==  Geiss - Cosmic Dust 2
+Geiss - Dynamic Swirls 2  ==  (same equations as an included MilkDrop 2 preset)
+Geiss - Fog Tunnel  ==  Geiss - Fog Tunnel
+Geiss - Inkblot  ==  Geiss - Inkblot
+Geiss - Swirlie 4  ==  Geiss - Swirlie 4
+Idiot - What Is  ==  Idiot - What Is
+Idiot24-7 - Ascending to heaven 2  ==  Idiot24-7 - Ascending to heaven 2
+Illusion & Rovastar - Clouded Bottle  ==  Illusion & Rovastar - Clouded Bottle
+Krash & Rovastar - A Million Miles from Earth (Ripple Mix)  ==  Krash & Rovastar - A Million Miles from Earth (Ripple Mix)
+Krash & Rovastar - The Devil Is In The Details  ==  Krash & Rovastar - The Devil Is In The Details
+Krash - interwoven  ==  (same equations as an included MilkDrop 2 preset)
+Krash - interwoven (nightmare weft)  ==  (same equations as an included MilkDrop 2 preset)
+Mstress & Zylot - Acid UFO  ==  Mstress & Zylot - Acid UFO
+Reenen - phoenix  ==  Reenen - phoenix
+Rocke - Cold Love (Tei Zwaa)  ==  Rocke - Cold Love (Tei Zwaa)
+Rovastar & Che - Definitly Not For The Epileptic (Inner Perspective Of Life Mix)  ==  Rovastar & Che - Definitly Not For The Epileptic (Inner Perspective Of Life Mix)
+Rovastar & Idiot24-7 - Balk Acid  ==  Rovastar & Idiot24-7 - Balk Acid
+Rovastar & Krash - Rainbow Deflection  ==  Rovastar & Krash - Rainbow Deflection
+Rovastar & Rocke - Sugar Spun Sister  ==  Rovastar & Rocke - Sugar Spun Sister
+Rovastar & Unchained - Ambrosia Mystic (Dark Heart Mix)  ==  Rovastar & Unchained - Ambrosia Mystic (Dark Heart Mix)
+Rovastar & Unchained - Demonology (Vampire Soul Mix)  ==  Rovastar & Unchained - Demonology (Vampire Soul Mix)
+Rovastar & Zylot - Crystal Ball (Many Visions Mix)  ==  Rovastar & Zylot - Crystal Ball (Many Visions Mix)
+Rovastar - A Million Miles From Earth (Wormhole Mix)  ==  Rovastar - A Million Miles From Earth (Wormhole Mix)
+Rovastar - Altars Of Harlequin's Madness (Dark Disorder Mix)  ==  Rovastar - Altars Of Harlequin's Madness (Dark Disorder Mix)
+Rovastar - Dark Ritual (Star Of Destiny Denied Mix)  ==  Rovastar - Dark Ritual (Star Of Destiny Denied Mix)
+Rovastar - Dark Ritual (Star Of Destiny Mix)  ==  Rovastar - Dark Ritual (Star Of Destiny Mix)
+Rovastar - Explosive Minds  ==  Rovastar - Explosive Minds
+Rovastar - Hallucinogenic Pyramids (Beat Time Mix)  ==  Rovastar - Hallucinogenic Pyramids (Beat Time Mix)
+Rovastar - Harlequin's Dynamic Fractal 3  ==  Rovastar - Harlequin's Dynamic Fractal 3
+Rovastar - Harlequin's Fractal Encounter  ==  Rovastar - Harlequin's Fractal Encounter
+Rovastar - Harlequin's Liquid Dragon  ==  Rovastar - Harlequin's Liquid Dragon
+Rovastar - Jester's Calling 2  ==  Rovastar - Jester's Calling 2
+Rovastar - Mosaics Of Ages  ==  Rovastar - Mosaics Of Ages
+Rovastar - Solarized Space  ==  Rovastar - Solarized Space
+Rovastar - VooV's Movement (After Dark Mix)  ==  Rovastar - VooV's Movement (After Dark Mix)
+Rovastar - VooV's Organic Light  ==  Rovastar - VooV's Organic Light
+Rovastar - eclectic interface (despair mix)  ==  Rovastar - eclectic interface (despair mix)
+Rozzor & StudioMusic - Vertigyny (Geiss shape mod)  ==  Rozzor & StudioMusic - Vertigyny (Geiss Shape Mod)
+Rozzor - Learning Curve (Invert tweak)  ==  Rozzor - Learning Curve (Invert Tweak)
+Studio Music and Unchained - Rapid Alteration  ==  Studio Music and Unchained - Rapid Alteration
+TEcHNO & SandStorm - Psychodelic Highway  ==  TEcHNO & SandStorm - Psychodelic Highway
+Unchained & Rovastar - Luckless  ==  Unchained & Rovastar - Luckless
+Unchained & Rovastar - Rainbow Obscura  ==  Unchained & Rovastar - Rainbow Obscura
+Unchained & Rovastar - Xen Traffic  ==  Unchained & Rovastar - Xen Traffic
+Unchained - Beat Demo (Demonology Mix)  ==  Unchained - Beat Demo (Demonology Mix)
+Unchained - Beat Demo 1.0  ==  Unchained - Beat Demo 1.0
+Unchained - Free to Feel (Valium Remix)  ==  Unchained - Free to Feel (Valium Remix)
+Unchained - Goofy Beat Detection  ==  Unchained - Goofy Beat Detection
+Unchained - Housed In A Childish Mind  ==  Unchained - Housed In A Childish Mind
+Unchained - Jaded Emotion  ==  Unchained - Jaded Emotion
+Unchained - Making a Science of It 4  ==  Unchained - Making a Science of It 4
+Unchained - Painful Plasma (Multi-Wave Mirrored Rage) -- Rozzor triangle tweak  ==  (same equations as an included MilkDrop 2 preset)
+Unchained - Picture Of Exile  ==  Unchained - Picture Of Exile
+Unchained - Picture Of Poison  ==  Unchained - Picture Of Poison
+Unchained - Ribald Ballad  ==  Unchained - Ribald Ballad
+Unchained - Unified Drag 2  ==  Unchained - Unified Drag 2
+Zylot - Rush  ==  Zylot - Rush
+che - terracarbon stream  ==  Che - Terracarbon Stream
+nil - Disco Comet  ==  nil - Disco Comet
+nil - Vortex of Vortices  ==  nil - Vortex of Vortices

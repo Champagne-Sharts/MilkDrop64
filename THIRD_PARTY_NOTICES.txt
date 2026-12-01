@@ -1,0 +1,65 @@
+MilkDrop64 - third-party notices
+================================
+
+MilkDrop64's engine, compiler, emulator and tools were written for this project. Parts of the
+engine are derived from MilkDrop by Ryan Geiss (Nullsoft, Inc.), and the ROM can include preset
+files written by members of the MilkDrop community.
+
+
+1. MilkDrop 1.04b source code
+-----------------------------
+
+Used for: draw_main_wave() in src/engine.c is an altered C port of CPlugin::DrawWave() from
+milkdropfs.cpp, and the transition rules for invert/brighten/darken/texture wrap/echo orientation
+in engine_frame() follow the same file. Both places are marked in the source. Nothing else from
+the MilkDrop source code is included.
+
+The MilkDrop 1.04b source carries this licence (from plugin.cpp):
+
+  LICENSE
+  -------
+  Copyright (C) 1999-2002 Nullsoft, Inc.
+
+  This source code is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this source code or the software it produces.
+
+  Permission is granted to anyone to use this source code for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this source code must not be misrepresented; you must not
+     claim that you wrote the original source code.  If you use this source code
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original source code.
+  3. This notice may not be removed or altered from any source distribution.
+
+
+2. MilkDrop 2
+-------------
+
+No MilkDrop 2 source code is included. MilkDrop64 implements the MilkDrop preset format and
+equation language from the documentation (milkdrop_preset_authoring.html) and by testing preset
+files; the MilkDrop 2.25c source code, released by Nullsoft under the 3-clause BSD licence in
+2013, was not copied. If code from it is ever added, its notice ("Copyright 2005-2013 Nullsoft,
+Inc. All rights reserved." with the BSD conditions and disclaimer) must be kept with that code and
+reproduced in the documentation of any ROM built from it.
+
+
+3. Preset files (.milk)
+-----------------------
+
+The MilkDrop 1 and MilkDrop 2 presets compiled into the full ROM are the work of their individual
+authors (named at the start of each preset's name: Geiss, Rovastar, Krash, Zylot, Unchained, Flexi,
+Eo.S., Phat, fiShbRaiN, Aderrasi and many others). They were distributed with MilkDrop / Winamp
+and with the MilkDrop 1.04b source package. The licences above cover Nullsoft's source code, not
+these presets, which is why the presets are not included in the source zip and why the full ROM
+is for personal use. The 35 original presets in presets/ were written for MilkDrop64.
+
+
+4. Boot code
+------------
+
+MilkDrop64_libdragon_boot.z64 contains libdragon's IPL3 boot code (Unlicense / public domain).

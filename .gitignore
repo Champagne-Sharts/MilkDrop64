@@ -1,0 +1,5 @@
+build/
+presets_md1/
+presets_md2/
+*.o
+__pycache__/
