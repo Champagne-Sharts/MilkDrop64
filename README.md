@@ -1,7 +1,7 @@
 # MILKDROP64
 
 A MilkDrop-style music visualizer for the Nintendo 64, written from scratch in C. It uses no
-Nintendo SDK and no libdragon runtime. It runs MilkDrop's core model on the N64's RDP:
+Nintendo SDK. It runs MilkDrop's core model on the N64's RDP:
 
 - a feedback warp mesh driven by per-frame and per-pixel equations
 - waveforms, custom waves and custom shapes
