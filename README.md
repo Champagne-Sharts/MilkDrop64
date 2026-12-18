@@ -21,7 +21,6 @@ The ROMs and test files are on the [Releases](../../releases) page.
 | `MilkDrop64_originals_libdragon_boot.z64` | Same, with only the 35 original visualizations, all written for this project. |
 | `MilkDrop64.z64` | Base ROM for emulators (all visualizations). Contains an unsigned boot stub, so a real console shows a black screen. |
 | `MilkDrop64_preview.mp4` | Two minutes of the presets cycling (demo mode). |
-| `ipl3_transplant.html` | Offline page that puts working boot code into a rebuilt base ROM. |
 | `VRU_Lab_libdragon_boot.z64`, `vrulab_track.mp3`, `vrulab_track_cues.txt` | VRU test ROM, its test track and cue sheet (see VRU lab below). |
 | `Song_Lab_libdragon_boot.z64`, `vru_song.mp3`, `vru_song_cues.txt` | Song test ROM, its test song and section list (see Song Lab below). |
 
