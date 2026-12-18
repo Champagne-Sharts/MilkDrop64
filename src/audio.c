@@ -61,8 +61,7 @@ static u32 n_kicks;
 u32 audio_kicks(void) { return n_kicks; }   /* audible synthetic kicks so far (for the Song Lab) */
 /* real mode: continuous sound = full, mostly = groove, phrases with gaps = sparse, isolated sounds =
    breakdown (no kick: chords and light hats only) */
-static int want_section(void) { return dens > 0.85f ? 2 : dens > 0.7f ? 1 : dens > 0.35f ? 0 : 3; }
-static int calmer(int a, int b) { static const int rank[4] = { 1, 2, 3, 0 }; return rank[a] < rank[b]; }
+static int want_section(void) { return dens > 0.75f ? 2 : dens > 0.4f ? 1 : 0; }
 
 static const float prog[4][3] = {          /* chord progressions (semitones over root) */
     { 0, 3, 7 }, { -4, 0, 3 }, { -2, 2, 5 }, { -5, -1, 2 } };
@@ -112,10 +111,6 @@ static void on_step(int s) {
     if (s == 0) {
         bar++;
         if (bar >= section_bars || (infer && real_mode && want_section() != section)) { bar = 0; new_section(); }
-    } else if ((s & 3) == 0 && infer && real_mode && calmer(want_section(), section)) {
-        new_section(); e_crash = 0;         /* calming down: at the next beat, not the next bar */
-    }
-    if (s == 0) {
         chord_i = (bar >> 1) & 3;
         chord_root = note_hz((float)roots[chord_i]);
     }
@@ -162,7 +157,7 @@ void audio_update(float dt, int drive, float level, int onset) {
     }
     /* real-mode gate follows "sound present" */
     float gate_target = (drive == DRIVE_REAL) ? 1.0f : 0.0f;
-    real_gate += (gate_target - real_gate) * (1.0f - m_exp(-dt * ((gate_target > real_gate) ? 12.0f : 10.0f)));   /* release: 3 before Nov 23 (about 1 s to calm) */
+    real_gate += (gate_target - real_gate) * (1.0f - m_exp(-dt * ((gate_target > real_gate) ? 12.0f : 3.0f)));
     /* MilkDrop normalises bass/mid/treb to about 1.0 whatever the volume, and many presets depend on that
        (alpha faded in by volume, thresholds like bass > 1): louder sound only lifts the level a little */
     if (drive == DRIVE_REAL) {
@@ -174,9 +169,7 @@ void audio_update(float dt, int drive, float level, int onset) {
     if (heard && !was_heard) quiet_before = t_quiet;
     if (heard) { t_heard += dt; t_quiet = 0; } else { t_quiet += dt; t_heard = 0; }
     was_heard = heard;
-    /* density: falls faster than it rises (2 s / 4 s; 6 s both ways before Nov 23), so when the beat drops
-       out and the music has gaps (vocal lines), the pattern calms within a bar or two */
-    dens += ((heard ? 1.0f : 0.0f) - dens) * (1.0f - m_exp(-dt * (heard ? 0.25f : 0.5f)));
+    dens += ((heard ? 1.0f : 0.0f) - dens) * (1.0f - m_exp(-dt * (1.0f / 6.0f)));
     if (onset && !infer) { e_kick = 1.2f; kick_freq = 160.0f; ph_kick = 0; e_crash = 1.0f; e_snare = 0.8f; }
     int late = onset == 2;             /* the VRU found it already playing: its timing is unknown */
     if (onset && infer && late) { if (e_snare < 0.7f) e_snare = 0.7f; if (e_chord < 0.8f) e_chord = 0.8f; }

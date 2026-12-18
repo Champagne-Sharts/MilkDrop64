@@ -74,10 +74,9 @@ MilkDrop64 uses it as a **sound-present sensor**:
 
 - **While the VRU hears sound**, the visuals run at full energy. Each new sound after a pause
   fires a big "hit", and the loudness of the last sound sets the overall intensity.
-- **When the sound stops**, the visuals calm down straight away: about 0.6 s after the music stops,
-  0.4 s of which is the VRU itself (it reports the end of a sound after 0.4 s of quiet). Before Nov 23
-  it took about 1.4 s, because "sound present" was held for 20 frames after every report, so gaps
-  shorter than about 1.1 s (between vocal lines, after the beat drops out) never showed at all.
+- **When the sound stops**, the visuals calm down within about 1.4 s. "Sound present" is held for
+  20 frames after each VRU report (45 while it re-arms), on top of the 0.4 s of quiet the VRU waits for
+  before it reports the end of a sound, so short gaps in the music don't cut the visuals off.
 - **After 10 seconds with no sound** (or with no VRU plugged in), the visualizer pretends music
   is playing. A built-in groove generator drives the visuals with tempo, kick, snare, hats,
   bass line, chords, song sections, fills and a matching fake waveform and spectrum.
@@ -107,16 +106,12 @@ timing:
   lands on the same grid (on or off the beat); after 20 s of silence it starts over.
 - Re-arming the VRU (after its 10 s limit or a chop) no longer counts as a new sound.
 - The VRU reports a sound about 0.15 s late (an estimate; the Song Lab lets you tune it).
-- The pattern follows how much of the last few seconds the VRU heard: continuous sound gets the full
-  pattern, mostly-continuous the groove, phrases with gaps a sparse one (kick on 1 and 3) and isolated
-  sounds no kick at all. It calms at the next beat and builds up again over a few bars (Nov 23: before,
-  continuous vocals after the beat stopped kept the fullest pattern for about 6 s).
+- How continuously the VRU heard sound over the last ~6 s picks the pattern: sparse, groove or full.
 
-What this can't do: the VRU does not hear kick drums or bass, so music with a beat and a vocal line
-over silence look the same to it whenever the vocal has no gaps. In the Song Lab test song, the verse
-(drums under a phrase every 4 s) and the drop (kick under short stabs) now pulse with the phrases and
-stabs instead of keeping a steady beat; the synthetic kicks still land 17 ms from the song's beat in the
-PC harness. Real snares are usually loud enough in the VRU's band to keep it hearing sound.
+A faster version (Nov 23: sound cleared as soon as the VRU reported the end, a quicker release, and a
+pattern that calmed at the next beat) cut the stop time to about 0.6 s, but on the console it often
+read music as silence and made the visuals much less responsive, so it was reverted (Dec 18). The VRU
+does not hear kick drums or bass, so a beat that stops under a continuing vocal can't be detected.
 
 In the PC harness with the Song Lab test song, the synthetic kicks landed 17 ms from the song's beat
 on average in every section with a kick the VRU could follow (verse, chorus, drop, second chorus),

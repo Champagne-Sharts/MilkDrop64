@@ -27,12 +27,7 @@ static int state, port = -1, step, found;
 static u32 t_next, t_state;
 static int word_var, start_var, clear_var, attempts, word_rej, word_skip, n_results, tries, combo;
 static u32 t_last_tx;               /* time of the last transaction: a US VRU needs ~50 ms between them */
-static int hearing_on, cur_status = -1, prev_status = -1;
-/* "sound present" lasts until hearing_until (CP0 ticks): just past the next poll while the VRU reports
-   busy, longer while it is being re-armed. It used to be held 20 frames (0.7-1 s) after every busy poll
-   and again after the end report, which itself comes 0.4 s after the sound stops, so any gap in the
-   music shorter than about 1.1 s never showed (Nov 23). Now the end report clears it at once. */
-static u32 hearing_until;
+static int hearing_until_frames, cur_status = -1, prev_status = -1;
 static int onset;
 static float lvl_avg, level = 0.4f;          /* until the first result (music often never gives one) */
 static u8 id_bytes[3], last_r2[3], last_r36[37];
@@ -218,13 +213,12 @@ static u8 id_stat = 0xFF;
 static void go(int s, u32 now, u32 delay) { state = s; t_state = now; t_next = now + delay; step = 0; gate_ok = 0; gate_n = 0; }
 
 void vru_init(void) {
-    state = S_PROBE; port = -1; found = 0; t_next = 0; suppress_on = 0; hearing_on = 0; chop_pending = 0; fast_loop = 0;
+    state = S_PROBE; port = -1; found = 0; t_next = 0; suppress_on = 0; chop_pending = 0; fast_loop = 0;
     set_combo(0); attempts = 0; word_rej = 0; tries = 0; init_errs = 0; id_stat = 0xFF; is_us = 0; stop_next = 0;
     for (int i = 0; i < 4; i++) log_line[i][0] = 0;
 }
 
 #define GAP (TPS * 60 / 1000)          /* minimum time between two transactions */
-#define HEAR(now, ms) do { hearing_on = 1; hearing_until = (now) + TPS / 1000 * (ms); } while (0)
 
 static void fail_retry(u32 now, const char *why) {
     logf_(why);
@@ -275,7 +269,7 @@ static int gate(u32 now, int mask, int limit) {
 #define GATE_READ() do { } while (0)   /* bit 0 only means "status read since the last write": no wait */
 
 void vru_poll(u32 now) {
-    if (hearing_on && (s32)(now - hearing_until) >= 0) hearing_on = 0;
+    if (hearing_until_frames > 0) hearing_until_frames--;
     if ((s32)(now - t_next) < 0) return;
     if (state != S_PROBE && (u32)(now - t_last_tx) < GAP) { t_next = t_last_tx + GAP; return; }
     int err = 0, st;
@@ -379,7 +373,7 @@ void vru_poll(u32 now) {
             if (st == 5) {
                 /* already playing when listening started: a new sound, but it began some time ago, so
                    its timing is not used for the beat (onset 2 = late) */
-                t_busy = now; cur_status = 5; HEAR(now, 300);
+                t_busy = now; cur_status = 5; hearing_until_frames = 20;
                 if (SUPPRESSED(now)) n_rearm++; else { if (!onset) onset = 2; n_busy++; }
             }
             fast_loop = 1;
@@ -399,25 +393,25 @@ void vru_poll(u32 now) {
                 if (SUPPRESSED(now)) n_rearm++;   /* the same sound, heard again after re-arming */
                 else { onset = 1; n_busy++; }
             }
-            HEAR(now, 300);
+            hearing_until_frames = 20;
             if (chop_ticks && (u32)(now - t_busy) >= chop_ticks) {   /* chop: stop now and fetch a result */
-                n_chop++; chop_pending = 1; HEAR(now, 1000);   /* sound goes on while it re-arms */
+                n_chop++; chop_pending = 1; hearing_until_frames = 45;
                 SUPPRESS(now);
                 stop_next = S_RESULT; go2(S_STOP, now, GAP);
                 return;
             }
         } else if (st == 3) {               /* noise rejected: there WAS sound */
             if (prev_status != 3) { n_cancel++; onset |= (prev_status != 5) && !SUPPRESSED(now); }
-            HEAR(now, 1000);
+            hearing_until_frames = 45;
             SUPPRESS(now);
             stop_next = S_START; go2(S_STOP, now, GAP);    /* re-arm: stop, then start again */
             return;
         } else if (st == 7) {
-            n_end++; hearing_on = 0;          /* the sound stopped 0.4 s ago */
+            n_end++; hearing_until_frames = 20;
             go2(S_RESULT, now, GAP);
             return;
         } else if (st == 0) {
-            if (prev_status == 5) { n_end++; hearing_on = 0; go2(S_RESULT, now, GAP); return; }   /* libultra fetches a result on READY too */
+            if (prev_status == 5) { n_end++; go2(S_RESULT, now, GAP); return; }   /* libultra fetches a result on READY too */
             go2(S_START, now, GAP);
             return;
         }
@@ -479,7 +473,7 @@ void vru_poll(u32 now) {
 
 int vru_found(void) { return found; }
 int vru_ready(void) { return state == S_LISTEN || state == S_RESULT; }
-int vru_hearing(void) { return hearing_on; }
+int vru_hearing(void) { return hearing_until_frames > 0; }
 float vru_level(void) { return level; }
 int vru_take_onset(void) { int o = onset; onset = 0; return o; }
 
